@@ -1,7 +1,11 @@
 <script setup>
+import { useBestiaryStore } from "@/stores/bestiary";
+
 defineProps({
   creature: Object,
 });
+
+const { toggleFavorite } = useBestiaryStore();
 </script>
 
 <template>
@@ -45,10 +49,20 @@ defineProps({
     </dl>
     <div class="mt-4 flex gap-2">
       <button
+        v-if="creature.favorite"
         type="button"
+        @click="toggleFavorite(creature.id)"
         class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
       >
         ♥ En favori
+      </button>
+      <button
+        v-else
+        type="button"
+        @click="toggleFavorite(creature.id)"
+        class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+      >
+        ♡ Ajouter aux favoris
       </button>
       <button
         type="button"

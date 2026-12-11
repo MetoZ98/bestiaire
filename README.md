@@ -1,4 +1,7 @@
 # bestiaire
+# URLS
+App déployée : https://bestiaire-gamma.vercel.app/#/
+Dépôt GitHub : https://github.com/MetoZ98/bestiaire
 
 This template should help get you started developing with Vue 3 in Vite.
 

@@ -1,7 +1,17 @@
-<script setup></script>
+<script setup>
+import { ref } from "vue";
+
+const name = ref("");
+const type = ref("Lac");
+const hp = ref("");
+const attack = ref("");
+const defense = ref("");
+const legend = ref("");
+</script>
 
 <template>
   <form
+    @submit.prevent
     class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
   >
     <span
@@ -15,6 +25,7 @@
       >
       <input
         id="nom"
+        v-model="name"
         type="text"
         placeholder="Ex. : L'Ombre du ponton"
         class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
@@ -28,6 +39,7 @@
       >
       <select
         id="type"
+        v-model="type"
         class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
       >
         <option>Lac</option>
@@ -45,6 +57,7 @@
         >
         <input
           id="pv"
+          v-model="hp"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -55,6 +68,7 @@
         >
         <input
           id="atk"
+          v-model="attack"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -65,6 +79,7 @@
         >
         <input
           id="def"
+          v-model="defense"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -77,6 +92,7 @@
       >
       <textarea
         id="legende"
+        v-model="legend"
         rows="3"
         placeholder="Une phrase qui fait frissonner…"
         class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
@@ -90,7 +106,7 @@
       >
         ☠ Invoquer
       </button>
-      <a href="#bestiaire" class="text-encre/70 hover:text-sang"
+      <a href="#/" class="text-encre/70 hover:text-sang"
         >← Retour au bestiaire</a
       >
     </div>

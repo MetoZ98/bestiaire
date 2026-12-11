@@ -95,6 +95,10 @@ export const useBestiaryStore = defineStore("bestiary", () => {
   function banish(id) {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
+  function summon(creature) {
+    const id = creatures.value.reduce((max, c) => Math.max(max, c.id), 0) + 1;
+    creatures.value.push({ ...creature, id, favorite: false });
+  }
   return {
     creatures,
     favorites,
@@ -104,5 +108,6 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     averageAttack,
     toggleFavorite,
     banish,
+    summon,
   };
 });

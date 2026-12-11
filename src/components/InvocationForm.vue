@@ -1,5 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { useBestiaryStore } from "@/stores/bestiary";
 
 const name = ref("");
 const type = ref("Lac");
@@ -7,6 +9,9 @@ const hp = ref("");
 const attack = ref("");
 const defense = ref("");
 const legend = ref("");
+
+const { summon } = useBestiaryStore();
+const router = useRouter();
 
 const submitted = ref(false);
 
@@ -46,7 +51,15 @@ const isValid = computed(
 function submit() {
   submitted.value = true;
   if (!isValid.value) return;
-  // commit 12c : ajouter le monstre au store
+  summon({
+    name: name.value.trim(),
+    type: type.value,
+    hp: hp.value,
+    attack: attack.value,
+    defense: defense.value,
+    legend: legend.value.trim(),
+  });
+  router.push("/");
 }
 </script>
 

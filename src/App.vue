@@ -14,6 +14,18 @@
           >Le Bestiaire du Lac Noir</span
         >
       </a>
+      <nav class="flex gap-3 font-display text-xl tracking-widest">
+        <RouterLink
+          to="/"
+          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+          >Bestiaire</RouterLink
+        >
+        <RouterLink
+          to="/invoquer"
+          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+          >Invoquer</RouterLink
+        >
+      </nav>
     </div>
   </header>
   <main class="mx-auto max-w-6xl px-4 py-10">

@@ -64,50 +64,67 @@ const DEFAULT_CREATURES = [
   },
 ];
 
-export const useBestiaryStore = defineStore("bestiary", () => {
-  // ---- State ----
-  const creatures = ref(structuredClone(DEFAULT_CREATURES));
+// Complète les monstres sauvegardés par une ancienne version
+const normalize = (c) => ({ legend: "", favorite: false, ...c });
 
-  // ---- Getters ----
-  const favorites = computed(() => creatures.value.filter((c) => c.favorite));
+export const useBestiaryStore = defineStore(
+  "bestiary",
+  () => {
+    // ---- State ----
+    const creatures = ref(structuredClone(DEFAULT_CREATURES));
 
-  const favoritesCount = computed(() => favorites.value.length);
+    // ---- Getters ----
+    const favorites = computed(() => creatures.value.filter((c) => c.favorite));
 
-  const totalHp = computed(() =>
-    favorites.value.reduce((sum, c) => sum + c.hp, 0),
-  );
+    const favoritesCount = computed(() => favorites.value.length);
 
-  const totalAttack = computed(() =>
-    favorites.value.reduce((sum, c) => sum + c.attack, 0),
-  );
+    const totalHp = computed(() =>
+      favorites.value.reduce((sum, c) => sum + c.hp, 0),
+    );
 
-  const averageAttack = computed(() =>
-    favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
-  );
+    const totalAttack = computed(() =>
+      favorites.value.reduce((sum, c) => sum + c.attack, 0),
+    );
 
-  // ---- Actions ----
-  const findById = (id) => creatures.value.find((c) => c.id === id);
+    const averageAttack = computed(() =>
+      favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
+    );
 
-  function toggleFavorite(id) {
-    const creature = findById(id);
-    if (creature) creature.favorite = !creature.favorite;
-  }
-  function banish(id) {
-    creatures.value = creatures.value.filter((c) => c.id !== id);
-  }
-  function summon(creature) {
-    const id = creatures.value.reduce((max, c) => Math.max(max, c.id), 0) + 1;
-    creatures.value.push({ ...creature, id, favorite: false });
-  }
-  return {
-    creatures,
-    favorites,
-    favoritesCount,
-    totalHp,
-    totalAttack,
-    averageAttack,
-    toggleFavorite,
-    banish,
-    summon,
-  };
-});
+    // ---- Actions ----
+    const findById = (id) => creatures.value.find((c) => c.id === id);
+
+    function toggleFavorite(id) {
+      const creature = findById(id);
+      if (creature) creature.favorite = !creature.favorite;
+    }
+    function banish(id) {
+      creatures.value = creatures.value.filter((c) => c.id !== id);
+    }
+    function summon(creature) {
+      const id = creatures.value.reduce((max, c) => Math.max(max, c.id), 0) + 1;
+      creatures.value.push({ ...creature, id, favorite: false });
+    }
+    return {
+      creatures,
+      favorites,
+      favoritesCount,
+      totalHp,
+      totalAttack,
+      averageAttack,
+      toggleFavorite,
+      banish,
+      summon,
+    };
+  },
+  {
+    persist: {
+      key: "bestiary",
+      pick: ["creatures"],
+      afterHydrate: ({ store }) => {
+        store.creatures = Array.isArray(store.creatures)
+          ? store.creatures.map(normalize)
+          : structuredClone(DEFAULT_CREATURES);
+      },
+    },
+  },
+);

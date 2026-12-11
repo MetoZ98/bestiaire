@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 
 const DEFAULT_CREATURES = [
   {
@@ -68,6 +68,23 @@ export const useBestiaryStore = defineStore("bestiary", () => {
   // ---- State ----
   const creatures = ref(structuredClone(DEFAULT_CREATURES));
 
+  // ---- Getters ----
+  const favorites = computed(() => creatures.value.filter((c) => c.favorite));
+
+  const favoritesCount = computed(() => favorites.value.length);
+
+  const totalHp = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.hp, 0),
+  );
+
+  const totalAttack = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.attack, 0),
+  );
+
+  const averageAttack = computed(() =>
+    favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
+  );
+
   // ---- Actions ----
   const findById = (id) => creatures.value.find((c) => c.id === id);
 
@@ -78,5 +95,14 @@ export const useBestiaryStore = defineStore("bestiary", () => {
   function banish(id) {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
-  return { creatures, toggleFavorite, banish };
+  return {
+    creatures,
+    favorites,
+    favoritesCount,
+    totalHp,
+    totalAttack,
+    averageAttack,
+    toggleFavorite,
+    banish,
+  };
 });

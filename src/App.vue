@@ -1,4 +1,9 @@
-<script setup></script>
+<script setup>
+import { storeToRefs } from "pinia";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const { favoritesCount } = storeToRefs(useBestiaryStore());
+</script>
 
 <template>
   <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
@@ -18,7 +23,7 @@
         <RouterLink
           to="/"
           class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
-          >Bestiaire</RouterLink
+          >Bestiaire ♥ {{ favoritesCount }}</RouterLink
         >
         <RouterLink
           to="/invoquer"
